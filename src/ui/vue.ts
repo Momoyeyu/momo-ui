@@ -75,3 +75,16 @@ export const EmptyState = defineComponent({
   name:'MomoEmptyState',
   setup(_, {slots}) {return () => h('div',{class:'momo-empty'},slots.default?.());},
 });
+
+export const PaperBookmark = defineComponent({
+  name:'MomoPaperBookmark',
+  props:{label:String},
+  setup(props,{slots}) {
+    return () => h('span',{
+      class:'momo-bookmark',
+      'aria-hidden':props.label ? undefined : 'true',
+      role:props.label ? 'img' : undefined,
+      'aria-label':props.label,
+    },slots.default?.());
+  },
+});

@@ -1,5 +1,5 @@
-import {useState} from 'react';
-import {Button, ClockFace, Combobox, Dialog, Field, IconButton, Panel, Slider, Switch} from '../ui';
+import {useId, useState} from 'react';
+import {Button, Checkbox, Pagination, Select, ClockFace, Combobox, Dialog, Field, IconButton, Panel, Slider, Switch} from '../ui';
 import type {InteractiveName} from '../component-docs';
 
 function ButtonDemo() {
@@ -12,6 +12,7 @@ function ButtonDemo() {
       <Button variant="ghost" onClick={press}>跳过</Button>
       <Button variant="danger" onClick={press}>删除</Button>
       <Button size="sm" onClick={press}>小尺寸</Button>
+      <Button variant="bare" className="demo-bare" onClick={press}>自定义样式</Button>
       <Button disabled>禁用</Button>
     </div>
     <p className="demo-feedback" role="status">已触发 {count} 次</p>
@@ -36,9 +37,13 @@ function IconButtonDemo() {
 
 function SwitchDemo() {
   const [enabled, setEnabled] = useState(false);
+  const [paper, setPaper] = useState(true);
   return <div className="demo-control">
     <div className="demo-setting">
       <span>显示对话状态</span><Switch label="显示对话状态" checked={enabled} onChange={setEnabled}/>
+    </div>
+    <div className="demo-setting">
+      <span>纸质开关</span><Switch label="纸质开关" variant="paper" checked={paper} onChange={setPaper}/>
     </div>
     <div className="demo-setting">
       <span>桌面访问（禁用）</span><Switch label="桌面访问" checked={false} disabled onChange={() => {}}/>
@@ -47,11 +52,46 @@ function SwitchDemo() {
   </div>;
 }
 
+function SelectDemo() {
+  const [value, setValue] = useState("zh");
+  const options = [{value:"zh",label:"简体中文"},{value:"ja",label:"日本語"},{value:"en",label:"English"}];
+  return <div className="demo-control">
+    <p className="demo-label">界面语言</p>
+    <Select label="界面语言" options={options} value={value} onChange={setValue}/>
+    <p className="demo-feedback" role="status">已选择 {options.find(o=>o.value===value)?.label}</p>
+  </div>;
+}
+
+function CheckboxDemo() {
+  const id = useId();
+  const [checked, setChecked] = useState(false);
+  return <div className="demo-stack">
+    <div className="example-row">
+      <Checkbox id={id} checked={checked} onChange={event=>setChecked(event.target.checked)}/>
+      <label htmlFor={id}>已保存备份</label>
+    </div>
+    <div className="example-row">
+      <Checkbox aria-label="已确认" disabled checked readOnly/>已确认（禁用）
+    </div>
+  </div>;
+}
+
+function PaginationDemo() {
+  const [page, setPage] = useState(0);
+  return <div className="demo-control">
+    <p className="demo-label">第 {page * 5 + 1} 至 {(page + 1) * 5} 条记录</p>
+    <Pagination page={page} pages={4} onChange={setPage} previousLabel="上一页" nextLabel="下一页"/>
+  </div>;
+}
+
 function SliderDemo() {
   const [volume, setVolume] = useState(65);
+  const [music, setMusic] = useState(42);
   return <div className="demo-control">
     <p className="demo-label">语音音量</p>
     <Slider label="语音音量" value={volume} onChange={setVolume}/>
+    <p className="demo-label demo-secondary">纸质刻度</p>
+    <Slider variant="paper" label="纸质刻度" value={music} onChange={setMusic}/>
     <p className="demo-label demo-secondary">音乐音量（禁用）</p>
     <Slider label="音乐音量" value={35} disabled onChange={() => {}}/>
   </div>;
@@ -92,8 +132,16 @@ function ComboboxDemo() {
 function DialogDemo() {
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [overlay, setOverlay] = useState(false);
   return <>
-    <Button variant="primary" onClick={() => setOpen(true)}>打开确认弹窗</Button>
+    <div className="example-row">
+      <Button variant="primary" onClick={() => setOpen(true)}>打开确认弹窗</Button>
+      <Button onClick={() => setOverlay(true)}>打开舞台弹窗</Button>
+    </div>
+    <Dialog mode="overlay" label="书签" open={overlay} onClose={() => setOverlay(false)}>
+      <h3>书签</h3><p>按 Escape 或点击遮罩，回到这一页。</p>
+      <Button onClick={() => setOverlay(false)}>关闭</Button>
+    </Dialog>
     <p className="demo-feedback" role="status">{saved ? '已保存' : '待确认'}</p>
     <Dialog label="确认保存" open={open} onClose={() => setOpen(false)}>
       <h3>确认保存</h3>
@@ -129,6 +177,7 @@ function ClockFaceDemo() {
 
 const demos = {
   Button:ButtonDemo, IconButton:IconButtonDemo, Switch:SwitchDemo, Slider:SliderDemo,
+  Checkbox:CheckboxDemo, Pagination:PaginationDemo, Select:SelectDemo,
   Field:FieldDemo, Combobox:ComboboxDemo, Dialog:DialogDemo, Panel:PanelDemo, ClockFace:ClockFaceDemo,
 };
 

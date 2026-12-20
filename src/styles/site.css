@@ -26,10 +26,7 @@ a:focus-visible { outline: 2px solid var(--momo-accent); outline-offset: 4px; }
 .home-specimen {
   display: grid; place-items:center; min-height: 386px; padding: 21px;
   border: 1px solid var(--momo-line); border-radius: 18px;
-  background:
-    linear-gradient(transparent 96%, rgb(183 174 189 / 10%) 96%) 0 0/24px 24px,
-    linear-gradient(90deg, transparent 96%, rgb(183 174 189 / 10%) 96%) 0 0/24px 24px,
-    radial-gradient(ellipse at 62% 40%, rgb(234 182 84 / 11%), transparent 67%), var(--momo-input);
+  background: radial-gradient(ellipse at 64% 30%,#66423870,transparent 70%),var(--momo-input);
 }
 .catalog { padding-block:35px 14px; }
 .catalog h2 { margin:0 0 9px; font-size:1.6rem; }
@@ -109,8 +106,24 @@ a:focus-visible { outline: 2px solid var(--momo-accent); outline-offset: 4px; }
 .demo-surfaces { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,90px),1fr)); gap:10px; }
 .demo-icons { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:8px; }
 .demo-icons > li { display:grid; justify-items:center; gap:8px; padding:12px 5px; border:1px solid var(--momo-line); border-radius:var(--momo-radius); color:var(--momo-accent); }
-.hero-demo { width:min(100%, 340px); padding:24px; background:var(--momo-panel); border:1px solid var(--momo-line); border-radius:var(--momo-radius-lg); box-shadow:var(--momo-shadow); }
+.hero-demo { width:min(100%, 340px); padding:24px; background:var(--momo-panel); border:1px solid var(--momo-line); border-radius:4px 10px 4px 8px; box-shadow:2px 3px var(--momo-panel),3px 4px var(--momo-line-strong),var(--momo-shadow); }
 
 .example a.momo-button { text-decoration: none; }
 .example a.demo-bare-link { color: var(--momo-muted); text-decoration: none; }
 .example a.demo-bare-link:hover { text-decoration: underline; }
+
+.demo-bare {
+  border: 0;
+  background: none;
+  color: var(--momo-text);
+  font: inherit;
+  text-decoration: underline dotted var(--momo-accent);
+  text-underline-offset: .3em;
+  cursor: pointer;
+}
+.demo-bare:focus-visible {outline:2px solid var(--momo-accent);}
+.home-specimen .hero-demo .demo-label {color:var(--momo-text);}
+
+.example-note {background:var(--momo-panel);border-radius:3px;box-shadow:2px 2px var(--momo-line);padding:30px 18px 12px;position:relative;}
+.example-note .momo-bookmark {position:absolute;top:0;right:18px;}
+.example-note-tag {background:#366561;text-align:center;color:var(--momo-accent-strong);}

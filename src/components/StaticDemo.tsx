@@ -1,4 +1,4 @@
-import {Cluster, Container, Divider, EmptyState, Grid, Icon, SectionHeading, Stack, Surface} from '../ui';
+import {Cluster, Container, Divider, EmptyState, Grid, Icon, PaperBookmark, SectionHeading, Stack, Surface} from '../ui';
 import type {IconName} from '../ui';
 
 const icons: Record<IconName, true> = {
@@ -43,6 +43,11 @@ export default function StaticDemo({name}:{name:string}) {
       </div>;
     case 'Divider':
       return <div className="demo-stack"><div>分隔线之前</div><Divider/><div>分隔线之后</div></div>;
+    case 'PaperBookmark':
+      return <div className="demo-pair">
+        <div className="example-note"><PaperBookmark label="已置顶"/>周六去看海。</div>
+        <div className="example-note"><PaperBookmark className="example-note-tag">✧</PaperBookmark>记得带上车票。</div>
+      </div>;
     case 'EmptyState':
       return <div className="demo-pair"><EmptyState>这里还没有任何记录。</EmptyState><EmptyState>暂时无法读取记录。</EmptyState></div>;
     default:

@@ -1,3 +1,4 @@
+import {usePopupPosition} from './usePopupPosition.js';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Icon } from './primitives.js';
 
@@ -91,35 +92,7 @@ export function Combobox({id, label, value, options, onChange, searchLabel, empt
     return () => document.removeEventListener('pointerdown', outside);
   }, [shown]);
 
-  useLayoutEffect(() => {
-    if (!shown) return;
-    function fit(event?: Event) {
-      const control = root.current;
-      const panel = popup.current;
-      if (!control || !panel || (event?.target instanceof Node && panel.contains(event.target))) return;
-      const rect = control.getBoundingClientRect();
-      let top = 0;
-      let bottom = window.innerHeight;
-      for (let parent = control.parentElement; parent; parent = parent.parentElement) {
-        if (!/(auto|scroll|hidden|clip)/.test(getComputedStyle(parent).overflowY)) continue;
-        const bounds = parent.getBoundingClientRect();
-        top = Math.max(top, bounds.top + parent.clientTop);
-        bottom = Math.min(bottom, bounds.top + parent.clientTop + parent.clientHeight);
-      }
-      const below = bottom - rect.bottom - 8;
-      const above = rect.top - top - 8;
-      const up = below < 245 && above > below;
-      panel.dataset.side = up ? 'top' : 'bottom';
-      panel.style.setProperty('--momo-picker-height', Math.max(0, Math.min(245, up ? above : below)) + 'px');
-    }
-    fit();
-    window.addEventListener('resize', fit);
-    document.addEventListener('scroll', fit, true);
-    return () => {
-      window.removeEventListener('resize', fit);
-      document.removeEventListener('scroll', fit, true);
-    };
-  }, [shown]);
+  usePopupPosition(shown, root, popup, 245, visible.length, false);
 
   useLayoutEffect(() => {
     if (shown) document.getElementById(listId + '-' + active)?.scrollIntoView({block:'nearest'});
